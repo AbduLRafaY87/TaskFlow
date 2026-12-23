@@ -86,7 +86,12 @@ function App() {
 
   // If the API call fails, the error goes to ConfirmDialog and the task stays in the list.
   async function handleDelete(task) {
-    await deleteTask(task.id)
+    try {
+      await deleteTask(task.id)
+    } catch (error) {
+      // 404 means it was already deleted, for example in another tab, so remove it here too.
+      if (error.status !== 404) throw error
+    }
     setTasks((current) => current.filter((item) => item.id !== task.id))
     setTaskToDelete(null)
     setToast({ type: 'success', message: 'Task deleted' })

@@ -114,7 +114,7 @@ function TaskForm({ task, onSave, onClose }) {
           <textarea rows={3} {...fieldProps('description')} />,
         )}
 
-        <div className="grid gap-4 sm:grid-cols-3">
+        <div className="grid gap-4 sm:grid-cols-[1fr_1.3fr_1fr]">
           {renderField(
             'priority',
             'Priority',

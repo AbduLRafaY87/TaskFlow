@@ -195,3 +195,66 @@ Run by Claude Code in a browser against the Express API and the real Supabase da
 | `npm run lint` and `npm run build` | Exit code 0 |
 
 After the focus fix, the focus check, lint and build were repeated, but not all 27 checks. The temporary task was deleted.
+
+## Phase 6: end-to-end integration testing (2026-12-23)
+
+### Tests executed by Claude Code
+
+"Dev" is the development site on port 5173. "Production build" is the output of `vite build`, served on port 5174, with a second backend started by `npm start` on port 5001. Both used the real Supabase database. "SQL" means the record was also read directly in Supabase.
+
+| Requirement | Evidence | Result |
+| --- | --- | --- |
+| Initial load retrieves database records | Dev: the page listed the same 6 tasks as the API | Pass |
+| Create a task, and it appears in Supabase | Dev and SQL: every field was correct; 7 records | Pass |
+| Task persists after a refresh | Dev | Pass |
+| Edit a task, and the database changes | Dev and SQL: title, description, priority and date changed; `updated_at` moved forward | Pass |
+| Pending to Done | Dev and SQL | Pass |
+| Done to Pending | Dev and SQL | Pass |
+| Summary counts (total/pending/done) | 6/4/2, then 7/5/2 after create, 7/4/3 when done, 7/5/2 when pending again | Pass |
+| Search for an existing and a nonexistent task | Production build | Pass |
+| Filter Pending and Done | Production build: 5 and 2 tasks | Pass |
+| Combine search and filters | Production build | Pass |
+| Cancel a deletion | Production build: task kept, no request sent | Pass |
+| Confirm a deletion, then refresh | Production build and SQL: no test records left | Pass |
+| Empty and whitespace-only title, empty description, missing date | Production build | Pass |
+| Invalid priority and status | Production build: options were changed in the page to simulate tampering | Pass |
+| Invalid forms send no request | Production build: 0 requests | Pass |
+| Backend validation error is shown in the form | Production build: valid form data was changed after leaving the form; the real backend returned 400 | Pass |
+| Three quick clicks on submit | Production build: one POST and one task | Pass |
+| Error state and Retry | Production build: the test backend was really stopped, then restarted | Pass |
+| Loading state | Production build: "Loading…" during a real request | Pass |
+| Empty state | Checked earlier the same day in the redesign with a simulated empty list; not repeated | Pass |
+| Responsive layout | No horizontal overflow at 360 and 768 px; the form fits at 360 px; 1280 px viewed | Pass |
+
+### Technical checks
+
+| Check | Result |
+| --- | --- |
+| Console on a clean load of the production build | No messages |
+| Supabase key in Git history, or `.env` ever committed | None found |
+| Supabase in the frontend source or production bundle | None found |
+| `localhost` in the frontend source | None. The API address comes only from `VITE_API_URL`; a build without the variable contains no localhost address |
+| `localhost` in the backend source | Only the default CORS origin in `env.js`, so `FRONTEND_URL` must be set on Render |
+| Dates in 8 time zones from UTC-11 to UTC+14, 801 dates each | No date moved to another day |
+| Backend `npm test` | 10 of 10 passed |
+| Backend start command `npm start` with other environment values | Pass |
+| `npm run lint` and `npm run build` | Exit code 0 |
+
+The first time zone run was invalid because Git Bash did not pass the time zone names to Node.js. It was repeated correctly, and only the second run is reported.
+
+### Defects found and fixed
+
+| Defect | Fix | Retest |
+| --- | --- | --- |
+| A task already deleted in another tab could not be removed: the dialog showed "Task not found" and the card stayed | A 404 response to a delete request now removes the card | Pass. Other delete errors still keep the task |
+| The date field cut off the year next to the calendar icon | The date column is wider | Pass |
+
+After the delete fix, the delete, error, loading, retry and layout checks were run on the new build. The other tests were not repeated.
+
+### Manual tests for the student (not yet done)
+
+- [ ] Create, edit, toggle and delete a task personally in Chrome
+- [ ] Find a new task in the Supabase Table Editor
+- [ ] Capture the loading state with network throttling
+- [ ] Capture the error state with request blocking
+- [ ] Open the live site on a real phone (after deployment)

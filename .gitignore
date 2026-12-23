@@ -28,3 +28,7 @@ Thumbs.db
 # Local tool settings
 *.local
 .claude/settings.local.json
+
+# Files the Postman app creates (the shared collection is in docs/)
+/.postman/
+/postman/

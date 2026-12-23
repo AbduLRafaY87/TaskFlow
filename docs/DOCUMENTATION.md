@@ -89,3 +89,6 @@ TaskFlow uses one PostgreSQL table, `public.tasks`, defined in `database/schema.
 - **Inspiration:** a stock dashboard illustration supplied by the student suggested the coloured timeline bars, status columns and progress ring. No artwork was copied, and features that TaskFlow does not have were left out.
 
 **Problem found:** when a task changed status, its card moved to the other column and keyboard users lost their place. An effect now returns the focus to the same card after React redraws the list.
+
+### Integration testing
+**Problem found:** if a task was already deleted in another browser tab, it could not be removed from the list. The API correctly returned 404, but the page treated it as a failure. The task is already gone in this case, so the page now removes the card.

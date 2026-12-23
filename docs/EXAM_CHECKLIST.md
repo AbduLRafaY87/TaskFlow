@@ -2,7 +2,7 @@
 
 Tick an item only after it has been verified. Record the evidence (test entry, commit hash, screenshot or live URL) beside it.
 
-**Current status:** Phases 1 (initialization), 2 (database), 3 (REST API), 4 (API testing) and 5 (frontend) complete. Evidence for the API is in TEST_RESULTS, Phases 3 and 4. Evidence for the frontend is in Phase 5. Not deployed yet.
+**Current status:** Phases 1 (initialization), 2 (database), 3 (REST API), 4 (API testing), 5 (frontend) and 6 (integration testing) complete. Evidence for the API is in TEST_RESULTS, Phases 3 and 4. Evidence for the frontend is in Phases 5 and 6. Not deployed yet.
 
 ## A. Backend and database
 
@@ -69,6 +69,14 @@ Tick an item only after it has been verified. Record the evidence (test entry, c
 - [x] Priority filter
 - [x] Completion percentage
 
+### Integration (TEST_RESULTS, Phase 6)
+- [x] Create, edit, toggle and delete confirmed directly in Supabase
+- [x] Changes persist after a browser refresh
+- [x] Invalid forms send no request, and backend validation errors are displayed
+- [x] Repeated clicks do not create duplicates
+- [x] Dates do not change between time zones
+- [x] Production build works locally with the backend start command
+
 ## C. Deployment
 - [ ] Backend deployed on Render. URL: _pending_
 - [ ] Frontend deployed on Vercel. URL: _pending_
@@ -82,16 +90,16 @@ Tick an item only after it has been verified. Record the evidence (test entry, c
 ### Git and GitHub
 - [x] Repository initialized
 - [x] `.gitignore` excludes `node_modules`, `venv`, `.env` files and build artifacts
-- [ ] At least five meaningful commits (target: seven or more)
+- [x] At least five meaningful commits (target: seven or more)
 - [x] Commit: initialization
 - [x] Commit: database
 - [x] Commit: backend
 - [x] Commit: frontend
-- [ ] Commit: integration
+- [x] Commit: integration
 - [x] Commit: testing
 - [ ] Commit: documentation
 - [ ] README complete
-- [ ] No secrets in the repository or its history
+- [x] No secrets in the repository or its history (TEST_RESULTS, Phase 6; check again before submission)
 - [x] Pushed to GitHub. URL: <https://github.com/AbduLRafaY87/TaskFlow>
 
 ### Documentation files
