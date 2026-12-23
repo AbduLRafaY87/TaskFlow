@@ -2,7 +2,7 @@
 
 TaskFlow is a full-stack web application for students to create, organise and complete their tasks. It is a Web Technologies Lab final term project (Al Ghazali University, Fall 2026).
 
-> **Status:** Project setup and the cloud database are complete. The task API and task interface are not implemented yet.
+> **Status:** The cloud database and REST API are complete. The task interface is not implemented yet.
 
 ## Architecture
 
@@ -24,10 +24,12 @@ The frontend and backend are separate applications. The browser only talks to th
 backend/
   src/
     config/        Environment configuration
-    controllers/   Request handling
+    controllers/   Request handling and database queries
     middleware/    404 and error handling
     routes/        URL definitions
     scripts/       Database connection check
+    utils/         Converts between database and API fields
+    validators/    Request validation
     app.js         Express setup
     server.js      Starts the server
 frontend/
@@ -68,6 +70,10 @@ npm run dev
 
 Open <http://localhost:5173>.
 
+## API
+
+The API provides create, read, update and delete operations at `/api/tasks`. See [docs/API.md](docs/API.md) for every endpoint, rule and example.
+
 ## Environment variables
 
 | File | Variable | Purpose |
@@ -75,7 +81,7 @@ Open <http://localhost:5173>.
 | `backend/.env` | `PORT` | API port |
 | `backend/.env` | `SUPABASE_URL` | Supabase project URL |
 | `backend/.env` | `SUPABASE_SERVICE_ROLE_KEY` | Secret database key, used only by the backend |
-| `backend/.env` | `FRONTEND_URL` | Origin allowed by CORS |
+| `backend/.env` | `FRONTEND_URL` | Origins allowed by CORS, separated by commas |
 | `frontend/.env` | `VITE_API_URL` | Backend address (public) |
 
 Never commit `.env` files. Only the `.env.example` templates are tracked.

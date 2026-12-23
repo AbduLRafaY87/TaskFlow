@@ -35,3 +35,12 @@ TaskFlow uses one PostgreSQL table, `public.tasks`, defined in `database/schema.
 - **Early configuration errors:** `supabase.js` stops with a clear message if a variable is missing or a publishable key is used. It never prints the value.
 
 **Problem found:** `backend/.env` first contained a publishable key instead of a secret key. The new check detected it. The next check reported `PGRST205` because the table did not exist yet; running `schema.sql` fixed it.
+
+### Phase 3
+- **Request flow:** route, then validator, then controller, then Supabase. Any error goes to one central error handler.
+- **Validators are middleware:** an invalid request is stopped with 400 before it reaches the database.
+- **Real dates only:** JavaScript changes `2026-02-30` into 2 March, so the validator rejects a date that changes when it is parsed.
+- **404 or 500:** Supabase returns no row for a missing task (404) and an error object for a failure (500). Updates and deletes ask for the affected row back, which proves that a record really changed.
+- **One mapper:** `taskMapper.js` is the only place that converts between `due_date` and `dueDate`.
+- **PUT and PATCH:** both use the same update function. PUT requires every editable field, while PATCH accepts any of them.
+- **Safe errors:** details are logged on the server, and the client receives a general message.

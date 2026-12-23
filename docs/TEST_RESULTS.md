@@ -21,7 +21,7 @@ Environment: Windows 10, Node.js 24.20.0, npm 11.19.0. Run by Claude Code with a
 | Frontend `npm run preview` | Build served | 200 on port 4173 | Pass |
 | Frontend `npm run lint` | No errors | Exit code 0 | Pass |
 
-The 500 response has not been tested yet.
+The 500 response was not tested in this phase; see Phase 3.
 
 ## Phase 2: Database (2026-12-23)
 
@@ -67,3 +67,33 @@ Run by Claude Code through the backend's own Supabase client. The first `npm run
 | RLS | Enabled with no policies | Pass |
 
 The temporary test row was deleted, leaving the five seed tasks. The Supabase security advisor gave one informational notice, "RLS Enabled No Policy". This is intentional because only the server may access the table.
+
+## Phase 3: REST API (2026-12-23)
+
+Claude Code started the backend on port 5010 and sent real HTTP requests to it, using one temporary task in the Supabase database. **63 checks ran and all passed.** They have not yet been repeated by the student in Postman.
+
+| Request | Expected and actual | Result |
+| --- | --- | --- |
+| `GET /api/health` | 200 | Pass |
+| `GET /api/tasks` | 200, array, newest first, `dueDate` used | Pass |
+| `GET /api/tasks` with no tasks (stand-in database server) | 200, empty array | Pass |
+| `GET /api/tasks/:id` existing / unknown / malformed id | 200 / 404 / 400 | Pass |
+| `POST /api/tasks` valid, without status | 201, text trimmed, status `Pending` | Pass |
+| `POST` missing, empty, whitespace-only or wrong-type fields | 400 | Pass |
+| `POST` invalid priority or status | 400 | Pass |
+| `POST` with `2026-02-30`, `2027-02-29` or another date format | 400 | Pass |
+| `POST` leap day `2028-02-29` | 201 | Pass |
+| `POST` protected or unknown field, array body or no body | 400 | Pass |
+| `POST` malformed JSON, or body over 100 KB | 400 | Pass |
+| `PUT` complete task / incomplete task | 200 / 400 | Pass |
+| `PUT` unknown / malformed id | 404 / 400 | Pass |
+| `PATCH {"status":"Pending"}` | 200, other fields unchanged | Pass |
+| `PATCH` empty, protected, unknown or invalid fields | 400 | Pass |
+| `PATCH` unknown / malformed id | 404 / 400 | Pass |
+| `DELETE` existing / already deleted / malformed id | 200 / 404 / 400 | Pass |
+| Unknown route or unsupported method | 404 JSON | Pass |
+| Database error (server started with an invalid key) | 500, generic message, key not logged | Pass |
+| Read the task after restarting the server | 200, data still present | Pass |
+| CORS: configured origins / other origin / PATCH preflight | Allowed / no header / allowed | Pass |
+
+The temporary task was deleted. The five sample tasks were identical before and after the run.

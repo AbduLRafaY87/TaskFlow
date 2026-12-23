@@ -2,7 +2,7 @@
 
 Tick an item only after it has been verified. Record the evidence (test entry, commit hash, screenshot or live URL) beside it.
 
-**Current status:** Phases 1 (initialization) and 2 (database) complete. Task API not started.
+**Current status:** Phases 1 (initialization), 2 (database) and 3 (REST API) complete. Evidence for the API is in TEST_RESULTS, Phase 3. Frontend not started.
 
 ## A. Backend and database
 
@@ -15,30 +15,30 @@ Tick an item only after it has been verified. Record the evidence (test entry, c
 - [x] `GET /api/health` works (TEST_RESULTS, Phase 1)
 
 ### CRUD endpoints working and tested
-- [ ] `GET /api/tasks`
-- [ ] `GET /api/tasks/:id`
-- [ ] `POST /api/tasks`
-- [ ] `PUT /api/tasks/:id`
-- [ ] `PATCH /api/tasks/:id`
-- [ ] `DELETE /api/tasks/:id`
+- [x] `GET /api/tasks`
+- [x] `GET /api/tasks/:id`
+- [x] `POST /api/tasks`
+- [x] `PUT /api/tasks/:id`
+- [x] `PATCH /api/tasks/:id`
+- [x] `DELETE /api/tasks/:id`
 - [ ] Every endpoint tested in Postman
 
 ### Status codes, validation and error handling
-- [ ] 200 for retrieval, update and deletion
-- [ ] 201 for creation
-- [ ] 400 for invalid request data
-- [ ] 404 for a missing resource
-- [ ] 500 for an unexpected server or database error
-- [ ] Server validates title, description, priority, dueDate and status
-- [ ] Impossible calendar dates (such as 2026-02-30) are rejected
-- [ ] try/catch blocks and centralized error handler
-- [ ] Every response is JSON with a consistent structure
+- [x] 200 for retrieval, update and deletion
+- [x] 201 for creation
+- [x] 400 for invalid request data
+- [x] 404 for a missing resource
+- [x] 500 for an unexpected server or database error
+- [x] Server validates title, description, priority, dueDate and status
+- [x] Impossible calendar dates (such as 2026-02-30) are rejected
+- [x] try/catch blocks and centralized error handler
+- [x] Every response is JSON with a consistent structure
 
 ### Cloud database connection and persistence
 - [x] Supabase `tasks` table matches the data model (TEST_RESULTS, Phase 2)
 - [x] Only Express connects to Supabase (`backend/src/config/supabase.js`)
-- [ ] `dueDate` mapping between API and database verified
-- [ ] Records persist after a server restart
+- [x] `dueDate` mapping between API and database verified
+- [x] Records persist after a server restart
 
 ## B. Frontend
 
@@ -85,17 +85,17 @@ Tick an item only after it has been verified. Record the evidence (test entry, c
 - [ ] At least five meaningful commits (target: seven or more)
 - [x] Commit: initialization
 - [x] Commit: database
-- [ ] Commit: backend
+- [x] Commit: backend
 - [ ] Commit: frontend
 - [ ] Commit: integration
 - [ ] Commit: testing
 - [ ] Commit: documentation
 - [ ] README complete
 - [ ] No secrets in the repository or its history
-- [ ] Pushed to GitHub. URL: _pending_
+- [x] Pushed to GitHub. URL: <https://github.com/AbduLRafaY87/TaskFlow>
 
 ### Documentation files
-- [ ] `docs/API.md`
+- [x] `docs/API.md`
 - [ ] `docs/TEST_RESULTS.md`
 - [ ] `docs/SCREENSHOT_CHECKLIST.md`
 - [ ] `docs/AI_USAGE.md`
