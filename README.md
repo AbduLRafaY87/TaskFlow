@@ -30,6 +30,7 @@ backend/
     scripts/       Database connection check
     utils/         Converts between database and API fields
     validators/    Request validation
+  tests/           Automated API tests
     app.js         Express setup
     server.js      Starts the server
 frontend/
@@ -72,7 +73,7 @@ Open <http://localhost:5173>.
 
 ## API
 
-The API provides create, read, update and delete operations at `/api/tasks`. See [docs/API.md](docs/API.md) for every endpoint, rule and example.
+The API provides create, read, update and delete operations at `/api/tasks`. See [docs/API.md](docs/API.md) for every endpoint, rule and example, and for how to run the Postman collection.
 
 ## Environment variables
 
@@ -93,6 +94,7 @@ Never commit `.env` files. Only the `.env.example` templates are tracked.
 | `backend` | `npm run dev` | Start the API and restart it on changes |
 | `backend` | `npm start` | Start the API |
 | `backend` | `npm run db:check` | Test the Supabase connection |
+| `backend` | `npm test` | Run the automated API tests |
 | `frontend` | `npm run dev` | Start the development server |
 | `frontend` | `npm run build` | Create the production build |
 | `frontend` | `npm run preview` | Serve the production build locally |

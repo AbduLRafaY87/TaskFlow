@@ -169,3 +169,31 @@ Send one or more editable fields. An empty object is rejected.
 ## CORS
 
 Browsers may read responses only from the origins in `FRONTEND_URL`. Separate several origins with commas. CORS is a browser rule, not authentication: tools such as Postman are not restricted by it.
+
+## Testing the API
+
+### Postman collection
+`docs/TaskFlow.postman_collection.json` contains 19 requests with automatic checks.
+
+1. Start the backend: run `npm run dev` in `backend/`.
+2. In Postman, select **Import** and choose `docs/TaskFlow.postman_collection.json`.
+3. Select the **TaskFlow API** collection, then **Run**.
+4. Keep the requests in their original order with 1 iteration, and select **Run TaskFlow API**.
+5. All 68 checks should pass.
+
+To send one request at a time, open it and select **Send**. Run request 03 first because it saves the new task's id for the later requests. Finish with request 16, which deletes the task.
+
+| Variable | Purpose | Default |
+| --- | --- | --- |
+| `baseUrl` | Backend address; change it to test the deployed API | `http://localhost:5000` |
+| `taskId` | Id of the created task | Set by request 03 |
+| `missingTaskId` | Valid UUID that no task uses | `00000000-0000-4000-8000-000000000000` |
+
+### Automated test
+
+```powershell
+cd backend
+npm test
+```
+
+This starts its own servers on ports 5055 and 5056, so the development server can stay running. It uses the database in `backend/.env`, creates one temporary task and deletes it at the end.

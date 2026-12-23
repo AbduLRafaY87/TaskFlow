@@ -1,0 +1,777 @@
+{
+  "info": {
+    "name": "TaskFlow API",
+    "description": "Run the requests in order. Request 03 creates a temporary task and request 16 deletes it.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:5000"
+    },
+    {
+      "key": "taskId",
+      "value": ""
+    },
+    {
+      "key": "missingTaskId",
+      "value": "00000000-0000-4000-8000-000000000000"
+    }
+  ],
+  "item": [
+    {
+      "name": "01 Health check",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status code is 200', () => pm.response.to.have.status(200))",
+              "const body = pm.response.json()",
+              "pm.test('success is true', () => pm.expect(body.success).to.eql(true))",
+              "pm.test('Status is ok', () => pm.expect(body.data.status).to.eql('ok'))"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/health",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "health"
+          ]
+        }
+      }
+    },
+    {
+      "name": "02 Get all tasks",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status code is 200', () => pm.response.to.have.status(200))",
+              "const body = pm.response.json()",
+              "pm.test('success is true', () => pm.expect(body.success).to.eql(true))",
+              "pm.test('data is an array', () => pm.expect(body.data).to.be.an('array'))"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/tasks",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "tasks"
+          ]
+        }
+      }
+    },
+    {
+      "name": "03 Create a valid task",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status code is 201', () => pm.response.to.have.status(201))",
+              "const body = pm.response.json()",
+              "pm.test('success is true', () => pm.expect(body.success).to.eql(true))",
+              "pm.test('Response contains the expected values', () => pm.expect(body.data).to.include({\"title\":\"Postman test task\",\"description\":\"Created by the Postman collection\",\"priority\":\"High\",\"dueDate\":\"2026-12-30\",\"status\":\"Pending\"}))",
+              "pm.test('Task has an ID and timestamps', () => pm.expect(body.data).to.include.keys('id', 'created_at', 'updated_at'))",
+              "",
+              "// Save the new ID so the later requests can use {{taskId}}.",
+              "pm.collectionVariables.set('taskId', body.data.id)"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"Postman test task\",\n  \"description\": \"Created by the Postman collection\",\n  \"priority\": \"High\",\n  \"dueDate\": \"2026-12-30\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/tasks",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "tasks"
+          ]
+        }
+      }
+    },
+    {
+      "name": "04 Create with missing title",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status code is 400', () => pm.response.to.have.status(400))",
+              "const body = pm.response.json()",
+              "pm.test('success is false', () => pm.expect(body.success).to.eql(false))",
+              "pm.test('Error message is correct', () => pm.expect(body.message).to.eql('Validation failed'))",
+              "pm.test('errors explains \"title\"', () => pm.expect(body.errors).to.have.property('title'))"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"description\": \"Created by the Postman collection\",\n  \"priority\": \"High\",\n  \"dueDate\": \"2026-12-30\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/tasks",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "tasks"
+          ]
+        }
+      }
+    },
+    {
+      "name": "05 Create with empty description",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status code is 400', () => pm.response.to.have.status(400))",
+              "const body = pm.response.json()",
+              "pm.test('success is false', () => pm.expect(body.success).to.eql(false))",
+              "pm.test('Error message is correct', () => pm.expect(body.message).to.eql('Validation failed'))",
+              "pm.test('errors explains \"description\"', () => pm.expect(body.errors).to.have.property('description'))"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"Postman test task\",\n  \"description\": \"\",\n  \"priority\": \"High\",\n  \"dueDate\": \"2026-12-30\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/tasks",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "tasks"
+          ]
+        }
+      }
+    },
+    {
+      "name": "06 Create with invalid priority",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status code is 400', () => pm.response.to.have.status(400))",
+              "const body = pm.response.json()",
+              "pm.test('success is false', () => pm.expect(body.success).to.eql(false))",
+              "pm.test('Error message is correct', () => pm.expect(body.message).to.eql('Validation failed'))",
+              "pm.test('errors explains \"priority\"', () => pm.expect(body.errors).to.have.property('priority'))"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"Postman test task\",\n  \"description\": \"Created by the Postman collection\",\n  \"priority\": \"Urgent\",\n  \"dueDate\": \"2026-12-30\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/tasks",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "tasks"
+          ]
+        }
+      }
+    },
+    {
+      "name": "07 Create with impossible date",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status code is 400', () => pm.response.to.have.status(400))",
+              "const body = pm.response.json()",
+              "pm.test('success is false', () => pm.expect(body.success).to.eql(false))",
+              "pm.test('Error message is correct', () => pm.expect(body.message).to.eql('Validation failed'))",
+              "pm.test('errors explains \"dueDate\"', () => pm.expect(body.errors).to.have.property('dueDate'))"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"Postman test task\",\n  \"description\": \"Created by the Postman collection\",\n  \"priority\": \"High\",\n  \"dueDate\": \"2026-02-30\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/tasks",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "tasks"
+          ]
+        }
+      }
+    },
+    {
+      "name": "08 Get the created task",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status code is 200', () => pm.response.to.have.status(200))",
+              "const body = pm.response.json()",
+              "pm.test('success is true', () => pm.expect(body.success).to.eql(true))",
+              "pm.test('Task ID matches', () => pm.expect(body.data.id).to.eql(pm.collectionVariables.get('taskId')))",
+              "pm.test('Response contains the expected values', () => pm.expect(body.data).to.include({\"title\":\"Postman test task\",\"description\":\"Created by the Postman collection\",\"priority\":\"High\",\"dueDate\":\"2026-12-30\"}))"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/tasks/{{taskId}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "tasks",
+            "{{taskId}}"
+          ]
+        }
+      }
+    },
+    {
+      "name": "09 Get a nonexistent task",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status code is 404', () => pm.response.to.have.status(404))",
+              "const body = pm.response.json()",
+              "pm.test('success is false', () => pm.expect(body.success).to.eql(false))",
+              "pm.test('Error message is correct', () => pm.expect(body.message).to.eql('Task not found'))"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/tasks/{{missingTaskId}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "tasks",
+            "{{missingTaskId}}"
+          ]
+        }
+      }
+    },
+    {
+      "name": "10 Get a malformed UUID",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status code is 400', () => pm.response.to.have.status(400))",
+              "const body = pm.response.json()",
+              "pm.test('success is false', () => pm.expect(body.success).to.eql(false))",
+              "pm.test('Error message is correct', () => pm.expect(body.message).to.eql('Task ID must be a valid UUID'))"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/tasks/not-a-uuid",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "tasks",
+            "not-a-uuid"
+          ]
+        }
+      }
+    },
+    {
+      "name": "11 Fully update the task",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status code is 200', () => pm.response.to.have.status(200))",
+              "const body = pm.response.json()",
+              "pm.test('success is true', () => pm.expect(body.success).to.eql(true))",
+              "pm.test('Task ID matches', () => pm.expect(body.data.id).to.eql(pm.collectionVariables.get('taskId')))",
+              "pm.test('Response contains the expected values', () => pm.expect(body.data).to.include({\"title\":\"Postman test task (updated)\",\"description\":\"Updated by PUT\",\"priority\":\"Low\",\"dueDate\":\"2027-01-15\",\"status\":\"Pending\"}))"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"Postman test task (updated)\",\n  \"description\": \"Updated by PUT\",\n  \"priority\": \"Low\",\n  \"dueDate\": \"2027-01-15\",\n  \"status\": \"Pending\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/tasks/{{taskId}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "tasks",
+            "{{taskId}}"
+          ]
+        }
+      }
+    },
+    {
+      "name": "12 Update with invalid data",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status code is 400', () => pm.response.to.have.status(400))",
+              "const body = pm.response.json()",
+              "pm.test('success is false', () => pm.expect(body.success).to.eql(false))",
+              "pm.test('Error message is correct', () => pm.expect(body.message).to.eql('Validation failed'))",
+              "pm.test('errors explains \"title\"', () => pm.expect(body.errors).to.have.property('title'))"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"   \",\n  \"description\": \"Updated by PUT\",\n  \"priority\": \"Low\",\n  \"dueDate\": \"2027-01-15\",\n  \"status\": \"Pending\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/tasks/{{taskId}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "tasks",
+            "{{taskId}}"
+          ]
+        }
+      }
+    },
+    {
+      "name": "13 Update a nonexistent task",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status code is 404', () => pm.response.to.have.status(404))",
+              "const body = pm.response.json()",
+              "pm.test('success is false', () => pm.expect(body.success).to.eql(false))",
+              "pm.test('Error message is correct', () => pm.expect(body.message).to.eql('Task not found'))"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"Postman test task (updated)\",\n  \"description\": \"Updated by PUT\",\n  \"priority\": \"Low\",\n  \"dueDate\": \"2027-01-15\",\n  \"status\": \"Pending\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/tasks/{{missingTaskId}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "tasks",
+            "{{missingTaskId}}"
+          ]
+        }
+      }
+    },
+    {
+      "name": "14 Toggle status to Done",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status code is 200', () => pm.response.to.have.status(200))",
+              "const body = pm.response.json()",
+              "pm.test('success is true', () => pm.expect(body.success).to.eql(true))",
+              "pm.test('Task ID matches', () => pm.expect(body.data.id).to.eql(pm.collectionVariables.get('taskId')))",
+              "pm.test('Response contains the expected values', () => pm.expect(body.data).to.include({\"title\":\"Postman test task (updated)\",\"description\":\"Updated by PUT\",\"priority\":\"Low\",\"dueDate\":\"2027-01-15\",\"status\":\"Done\"}))"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"status\": \"Done\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/tasks/{{taskId}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "tasks",
+            "{{taskId}}"
+          ]
+        }
+      }
+    },
+    {
+      "name": "15 Send an empty PATCH",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status code is 400', () => pm.response.to.have.status(400))",
+              "const body = pm.response.json()",
+              "pm.test('success is false', () => pm.expect(body.success).to.eql(false))",
+              "pm.test('Error message is correct', () => pm.expect(body.message).to.eql('Validation failed'))",
+              "pm.test('errors explains \"body\"', () => pm.expect(body.errors).to.have.property('body'))"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/tasks/{{taskId}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "tasks",
+            "{{taskId}}"
+          ]
+        }
+      }
+    },
+    {
+      "name": "16 Delete the created task",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status code is 200', () => pm.response.to.have.status(200))",
+              "const body = pm.response.json()",
+              "pm.test('success is true', () => pm.expect(body.success).to.eql(true))",
+              "pm.test('Task ID matches', () => pm.expect(body.data.id).to.eql(pm.collectionVariables.get('taskId')))",
+              "pm.test('Deletion is confirmed', () => pm.expect(body.message).to.eql('Task deleted successfully'))"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/tasks/{{taskId}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "tasks",
+            "{{taskId}}"
+          ]
+        }
+      }
+    },
+    {
+      "name": "17 Get the deleted task",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status code is 404', () => pm.response.to.have.status(404))",
+              "const body = pm.response.json()",
+              "pm.test('success is false', () => pm.expect(body.success).to.eql(false))",
+              "pm.test('Error message is correct', () => pm.expect(body.message).to.eql('Task not found'))"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/tasks/{{taskId}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "tasks",
+            "{{taskId}}"
+          ]
+        }
+      }
+    },
+    {
+      "name": "18 Delete a nonexistent task",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status code is 404', () => pm.response.to.have.status(404))",
+              "const body = pm.response.json()",
+              "pm.test('success is false', () => pm.expect(body.success).to.eql(false))",
+              "pm.test('Error message is correct', () => pm.expect(body.message).to.eql('Task not found'))"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/tasks/{{missingTaskId}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "tasks",
+            "{{missingTaskId}}"
+          ]
+        }
+      }
+    },
+    {
+      "name": "19 Request an unknown route",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status code is 404', () => pm.response.to.have.status(404))",
+              "const body = pm.response.json()",
+              "pm.test('success is false', () => pm.expect(body.success).to.eql(false))",
+              "pm.test('Error message is correct', () => pm.expect(body.message).to.eql('Route not found: GET /api/unknown'))"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/unknown",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "unknown"
+          ]
+        }
+      }
+    }
+  ]
+}

@@ -44,3 +44,9 @@ TaskFlow uses one PostgreSQL table, `public.tasks`, defined in `database/schema.
 - **One mapper:** `taskMapper.js` is the only place that converts between `due_date` and `dueDate`.
 - **PUT and PATCH:** both use the same update function. PUT requires every editable field, while PATCH accepts any of them.
 - **Safe errors:** details are logged on the server, and the client receives a general message.
+
+### Phase 4
+- **Two kinds of test:** the Postman collection demonstrates each request visually, and `npm test` repeats the main checks with one command.
+- **No test library:** `npm test` uses the test runner built into Node.js.
+- **Safe 500 test:** a separate server with a fake key causes a real database error without risking any data.
+- **Self-cleaning tests:** each run creates one temporary task and deletes it.

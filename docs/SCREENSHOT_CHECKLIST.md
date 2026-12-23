@@ -28,6 +28,23 @@ Each screenshot must show the method, URL, body, status code and response.
 - [x] `16-validation-error.png`: `POST` with a blank title and date `2026-02-30`, 400
 - [x] `17-task-not-found.png`: `GET` the deleted task's id, 404
 
+## Phase 4: API evidence for the PDF
+Use the imported **TaskFlow API** collection. For single requests, open the **Body** tab where there is a body, and show the method, URL, status code and JSON response.
+
+### New
+- [ ] `18-postman-collection-run.png`: Collection Runner summary showing the collection name, 68 passed and 0 failed
+- [ ] `19-impossible-date.png`: request 07, body with `2026-02-30`, 400 and the `dueDate` error
+- [ ] `20-malformed-id.png`: request 10, URL ending in `not-a-uuid`, 400
+- [ ] `21-unknown-route.png`: request 19, `/api/unknown`, 404 JSON
+- [ ] `22-automated-tests.png`: terminal after `npm test`, showing the test names with `pass 10` and `fail 0`
+
+### Recommended retakes
+- [ ] `14-patch-status.png`: request 14, showing the body `{"status":"Done"}` and 200 (the current image hides the body)
+- [ ] `16-validation-error.png`: request 04, showing the body without a title and 400 (the current image hides the body)
+
+### Already captured
+Screenshots 03, 10 to 13, 15 and 17 cover health, list, create, get, update, delete and task not found.
+
 ## Later phases
 - [ ] Application: list, add, edit, delete confirmation, status toggle, search and filter
 - [ ] Application: validation, loading, error and empty states

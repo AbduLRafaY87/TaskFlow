@@ -112,3 +112,40 @@ The student sent these requests to `http://localhost:5000`. Evidence is in `docs
 | `DELETE /api/tasks/:id` | 200 | 15 |
 | `POST /api/tasks` without a valid title | 400 | 16 |
 | `GET /api/tasks/:id` after deletion | 404 | 17 |
+
+## Phase 4: API testing (2026-12-23)
+
+Run by Claude Code against the real Supabase database. No backend defects were found.
+
+### Postman collection
+Run with Newman, Postman's command-line runner, against `http://localhost:5000`: **19 requests, 68 checks, 0 failures.** The student has not yet run it in the Postman application.
+
+| No. | Request | Actual status | Result |
+| --- | --- | --- | --- |
+| 01 | Health check | 200 | Pass |
+| 02 | Get all tasks | 200 | Pass |
+| 03 | Create a valid task | 201 | Pass |
+| 04 | Create with missing title | 400 | Pass |
+| 05 | Create with empty description | 400 | Pass |
+| 06 | Create with invalid priority | 400 | Pass |
+| 07 | Create with impossible date | 400 | Pass |
+| 08 | Get the created task | 200 | Pass |
+| 09 | Get a nonexistent task | 404 | Pass |
+| 10 | Get a malformed UUID | 400 | Pass |
+| 11 | Fully update the task | 200 | Pass |
+| 12 | Update with invalid data | 400 | Pass |
+| 13 | Update a nonexistent task | 404 | Pass |
+| 14 | Toggle status to Done | 200 | Pass |
+| 15 | Send an empty PATCH | 400 | Pass |
+| 16 | Delete the created task | 200 | Pass |
+| 17 | Get the deleted task | 404 | Pass |
+| 18 | Delete a nonexistent task | 404 | Pass |
+| 19 | Request an unknown route | 404 | Pass |
+
+### Automated test (`npm test` in `backend/`)
+**10 tests, 10 passed, 0 failed.**
+
+- **Persistence: tested.** A temporary task was created, the backend process was stopped and started again, and the same task was retrieved with 200. It was then deleted.
+- **500 response: tested, not only inspected.** A second server was started with a fake Supabase key. Supabase rejected the request, and the API returned 500 with only the general message. The real data was not touched.
+
+The task list was identical before and after both runs.

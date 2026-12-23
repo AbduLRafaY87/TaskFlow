@@ -2,7 +2,7 @@
 
 Tick an item only after it has been verified. Record the evidence (test entry, commit hash, screenshot or live URL) beside it.
 
-**Current status:** Phases 1 (initialization), 2 (database) and 3 (REST API) complete. Evidence for the API is in TEST_RESULTS, Phase 3. Frontend not started.
+**Current status:** Phases 1 (initialization), 2 (database), 3 (REST API) and 4 (API testing) complete. Evidence for the API is in TEST_RESULTS, Phases 3 and 4. Frontend not started.
 
 ## A. Backend and database
 
@@ -88,7 +88,7 @@ Tick an item only after it has been verified. Record the evidence (test entry, c
 - [x] Commit: backend
 - [ ] Commit: frontend
 - [ ] Commit: integration
-- [ ] Commit: testing
+- [x] Commit: testing
 - [ ] Commit: documentation
 - [ ] README complete
 - [ ] No secrets in the repository or its history
