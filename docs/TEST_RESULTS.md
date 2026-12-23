@@ -70,7 +70,7 @@ The temporary test row was deleted, leaving the five seed tasks. The Supabase se
 
 ## Phase 3: REST API (2026-12-23)
 
-Claude Code started the backend on port 5010 and sent real HTTP requests to it, using one temporary task in the Supabase database. **63 checks ran and all passed.** They have not yet been repeated by the student in Postman.
+Claude Code started the backend on port 5010 and sent real HTTP requests to it, using one temporary task in the Supabase database. **63 checks ran and all passed.** The same checks passed again in a second run on the same day.
 
 | Request | Expected and actual | Result |
 | --- | --- | --- |
@@ -97,3 +97,18 @@ Claude Code started the backend on port 5010 and sent real HTTP requests to it, 
 | CORS: configured origins / other origin / PATCH preflight | Allowed / no header / allowed | Pass |
 
 The temporary task was deleted. The five sample tasks were identical before and after the run.
+
+### Student testing in Postman (2026-12-23)
+The student sent these requests to `http://localhost:5000`. Evidence is in `docs/screenshots/`.
+
+| Request | Actual status | Screenshot |
+| --- | --- | --- |
+| `GET /api/health` | 200 | 03 |
+| `GET /api/tasks` | 200 | 10 |
+| `POST /api/tasks` | 201 | 11 |
+| `GET /api/tasks/:id` | 200 | 12 |
+| `PUT /api/tasks/:id` | 200 | 13 |
+| `PATCH /api/tasks/:id` | 200 | 14 |
+| `DELETE /api/tasks/:id` | 200 | 15 |
+| `POST /api/tasks` without a valid title | 400 | 16 |
+| `GET /api/tasks/:id` after deletion | 404 | 17 |

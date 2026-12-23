@@ -21,7 +21,7 @@ Tick an item only after it has been verified. Record the evidence (test entry, c
 - [x] `PUT /api/tasks/:id`
 - [x] `PATCH /api/tasks/:id`
 - [x] `DELETE /api/tasks/:id`
-- [ ] Every endpoint tested in Postman
+- [x] Every endpoint tested in Postman (screenshots 03 and 10 to 17)
 
 ### Status codes, validation and error handling
 - [x] 200 for retrieval, update and deletion
