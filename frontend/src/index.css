@@ -1,1 +1,6 @@
 @import "tailwindcss";
+
+/* Stop the page behind an open dialog from scrolling. */
+html:has(dialog[open]) {
+  overflow: hidden;
+}

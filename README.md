@@ -2,7 +2,7 @@
 
 TaskFlow is a full-stack web application for students to create, organise and complete their tasks. It is a Web Technologies Lab final term project (Al Ghazali University, Fall 2026).
 
-> **Status:** The cloud database and REST API are complete. The task interface is not implemented yet.
+> **Status:** The database, REST API and task interface work locally. Deployment is not done yet.
 
 ## Architecture
 
@@ -17,6 +17,15 @@ The frontend and backend are separate applications. The browser only talks to th
 | Frontend | React, Vite, JavaScript, Tailwind CSS, Lucide React |
 | Backend | Node.js, Express, cors, dotenv, Supabase JavaScript client |
 | Database | Supabase PostgreSQL |
+
+## Features
+
+- Add, edit and delete tasks, with confirmation before deletion
+- Mark a task as done or pending with one click
+- See total, pending and completed counts
+- Search by title and filter by status and priority
+- Clear validation, loading, error and empty states
+- Responsive layout for mobile and desktop
 
 ## Folder structure
 
@@ -37,6 +46,8 @@ frontend/
   src/
     components/    Reusable React components
     services/      Calls to the REST API
+    utils/         Form validation, dates and shared options
+    App.jsx        Main page and task state
 database/          SQL files
 docs/              Project documentation
 ```

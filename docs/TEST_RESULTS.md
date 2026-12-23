@@ -149,3 +149,32 @@ Run with Newman, Postman's command-line runner, against `http://localhost:5000`:
 - **500 response: tested, not only inspected.** A second server was started with a fake Supabase key. Supabase rejected the request, and the API returned 500 with only the general message. The real data was not touched.
 
 The task list was identical before and after both runs.
+
+## Phase 5: Frontend (2026-12-23)
+
+Run by Claude Code in a browser at `http://localhost:5173`, connected to the Express API and the real Supabase database. Not yet repeated by the student.
+
+| Test | Result |
+| --- | --- |
+| Page loads five real tasks from `GET /api/tasks` | Pass |
+| Empty form: three field messages, no request sent, first invalid field focused | Pass |
+| Add: one `POST`, form closes, task appears first, counts update | Pass |
+| Edit: form pre-filled, `PUT` sent, list updates | Pass |
+| Toggle: one `PATCH`, status and counts change only after the response | Pass |
+| Delete: title shown, Cancel keeps the task, `DELETE` removes it after confirmation | Pass |
+| Two immediate clicks on save, toggle and delete send one request | Pass (failed at first, then fixed) |
+| Search ignores letter case; status and priority filters combine | Pass |
+| Counts ignore filters, and filtering sends no requests | Pass |
+| No-match state and Clear filters | Pass |
+| Loading message, load error with Retry, and empty list | Pass |
+| Failed save keeps the entered values; failed toggle or delete keeps the task | Pass |
+| Backend field error is shown beside the field | Pass |
+| Keyboard: Enter submits, Tab stays out of the page behind, Escape closes, focus returns | Pass |
+| 360 px wide: no horizontal overflow, even with very long text | Pass |
+| 768 px and 1280 px wide: layout correct | Pass |
+| `npm run lint` | Exit code 0 |
+| `npm run build` | Exit code 0 |
+
+**How failures were tested:** the load error used a copy of the frontend pointed at an address with no server. The loading and empty states, and the failed save, toggle and delete, used simulated responses in the browser. The real database was not changed by them.
+
+**Problem during testing:** the first run created a duplicate temporary task. The cause was fixed, both temporary tasks were deleted, and the full run was repeated with 32 of 32 checks passing. The five sample tasks remain.

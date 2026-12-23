@@ -19,6 +19,24 @@ TaskFlow uses one PostgreSQL table, `public.tasks`, defined in `database/schema.
 
 **Security:** Row Level Security is enabled with no policies, and access is revoked from the public `anon` and `authenticated` roles. Only `service_role`, used by the Express server's secret key, has access.
 
+## Frontend features
+
+`App.jsx` holds the task list and passes data and functions to the components. Every request goes through `services/taskApi.js`.
+
+| Feature | Components | API request |
+| --- | --- | --- |
+| Load the task list | `LoadingState`, `ErrorState`, `EmptyState`, `TaskList`, `TaskCard` | `GET /api/tasks` |
+| Retry a failed load | `ErrorState` | `GET /api/tasks` |
+| Add a task | `TaskForm`, `Modal` | `POST /api/tasks` |
+| Edit a task | `TaskForm`, `Modal` | `PUT /api/tasks/:id` |
+| Switch Pending/Done in one click | `TaskCard` | `PATCH /api/tasks/:id` |
+| Delete after confirmation | `ConfirmDialog`, `Modal` | `DELETE /api/tasks/:id` |
+| Total, pending and completed counts | `StatsCards` | None; calculated from the loaded tasks |
+| Search by title, filter by status and priority | `FilterBar` | None; filters the loaded tasks |
+| Success and failure messages | `Toast` | None |
+
+`Header` shows the branding and `Button` provides the shared button styles. `taskApi.js` also provides `getTask(id)` for `GET /api/tasks/:id`. The interface does not need it at present because the list already contains every field.
+
 ## Implementation decisions
 
 ### Phase 1
@@ -50,3 +68,12 @@ TaskFlow uses one PostgreSQL table, `public.tasks`, defined in `database/schema.
 - **No test library:** `npm test` uses the test runner built into Node.js.
 - **Safe 500 test:** a separate server with a fake key causes a real database error without risking any data.
 - **Self-cleaning tests:** each run creates one temporary task and deletes it.
+
+### Phase 5
+- **The API decides:** the page changes only after the API confirms a create, update, toggle or delete.
+- **Counts use every task:** filters create a separate visible list, so they never change the totals.
+- **Validation in both places:** the form gives quick feedback, and the backend still checks everything.
+- **Native `<dialog>`:** the browser keeps keyboard focus inside the modal and supports Escape, so no modal library is needed.
+- **Two requests on load in development:** React's `StrictMode` deliberately runs effects twice during development. The production build sends one request.
+
+**Problem found:** two clicks in the same instant created a task twice, because a disabled button only appears after React renders again. A `useRef` value now blocks the second click immediately in the form, delete dialog and status toggle.

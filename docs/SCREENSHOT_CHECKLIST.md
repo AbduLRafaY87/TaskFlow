@@ -45,9 +45,20 @@ Use the imported **TaskFlow API** collection. For single requests, open the **Bo
 ### Already captured
 Screenshots 03, 10 to 13, 15 and 17 cover health, list, create, get, update, delete and task not found.
 
+## Phase 5: capture now in the browser
+Run the backend and frontend, then open `http://localhost:5173`.
+- [ ] `23-dashboard.png`: full page with summary cards, filters and tasks
+- [ ] `24-add-task.png`: Add Task form filled in
+- [ ] `25-form-validation.png`: messages after submitting an empty form
+- [ ] `26-edit-task.png`: Edit Task form pre-filled
+- [ ] `27-delete-confirmation.png`: dialog showing the task title
+- [ ] `28-status-toggle.png`: a task just marked done, with the message and updated counts
+- [ ] `29-search-filter.png`: search text and a filter with matching tasks
+- [ ] `30-no-matches.png`: search with no results
+- [ ] `31-loading.png`: "Loading…" message (DevTools > Network > a slow throttling option, then refresh)
+- [ ] `32-load-error.png`: error with Retry (stop the backend, then refresh)
+- [ ] `33-mobile.png`: phone layout (DevTools device toolbar)
+
 ## Later phases
-- [ ] Application: list, add, edit, delete confirmation, status toggle, search and filter
-- [ ] Application: validation, loading, error and empty states
-- [ ] Application: mobile and desktop layouts
 - [ ] Render and Vercel deployments, and the live application
 - [ ] GitHub repository and commit history

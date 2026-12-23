@@ -2,7 +2,7 @@
 
 Tick an item only after it has been verified. Record the evidence (test entry, commit hash, screenshot or live URL) beside it.
 
-**Current status:** Phases 1 (initialization), 2 (database), 3 (REST API) and 4 (API testing) complete. Evidence for the API is in TEST_RESULTS, Phases 3 and 4. Frontend not started.
+**Current status:** Phases 1 (initialization), 2 (database), 3 (REST API), 4 (API testing) and 5 (frontend) complete. Evidence for the API is in TEST_RESULTS, Phases 3 and 4. Evidence for the frontend is in Phase 5. Not deployed yet.
 
 ## A. Backend and database
 
@@ -43,30 +43,30 @@ Tick an item only after it has been verified. Record the evidence (test entry, c
 ## B. Frontend
 
 ### List, add, edit and delete through the REST API
-- [ ] Fetch and list all tasks
-- [ ] Create a task
-- [ ] Edit a task with a pre-filled form
-- [ ] Delete a task after confirmation
-- [ ] No Supabase SDK or privileged credentials in the frontend
+- [x] Fetch and list all tasks
+- [x] Create a task
+- [x] Edit a task with a pre-filled form
+- [x] Delete a task after confirmation
+- [x] No Supabase SDK or privileged credentials in the frontend
 
 ### Search/filter and special features
-- [ ] Search by title
-- [ ] Filter by status
-- [ ] One-click Pending/Done toggle
-- [ ] Pending task count
+- [x] Search by title
+- [x] Filter by status
+- [x] One-click Pending/Done toggle
+- [x] Pending task count
 
 ### Components, validation, states and responsive design
-- [ ] At least three reusable components
-- [ ] Form validation before requests are sent
-- [ ] Loading messages
-- [ ] Friendly API error messages
-- [ ] Retry for a failed initial fetch
-- [ ] Empty states
-- [ ] Responsive on mobile, tablet and desktop
+- [x] At least three reusable components
+- [x] Form validation before requests are sent
+- [x] Loading messages
+- [x] Friendly API error messages
+- [x] Retry for a failed initial fetch
+- [x] Empty states
+- [x] Responsive on mobile, tablet and desktop (checked at 360, 768 and 1280 px)
 
 ### Optional, after all mandatory items
-- [ ] Summary cards
-- [ ] Priority filter
+- [x] Summary cards
+- [x] Priority filter
 - [ ] Completion percentage
 
 ## C. Deployment
@@ -86,7 +86,7 @@ Tick an item only after it has been verified. Record the evidence (test entry, c
 - [x] Commit: initialization
 - [x] Commit: database
 - [x] Commit: backend
-- [ ] Commit: frontend
+- [x] Commit: frontend
 - [ ] Commit: integration
 - [x] Commit: testing
 - [ ] Commit: documentation
