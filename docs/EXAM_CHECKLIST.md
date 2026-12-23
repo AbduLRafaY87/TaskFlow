@@ -2,7 +2,7 @@
 
 Tick an item only after it has been verified. Record the evidence (test entry, commit hash, screenshot or live URL) beside it.
 
-**Current status:** Phase 1 (initialization) complete. Database and task API not started.
+**Current status:** Phases 1 (initialization) and 2 (database) complete. Task API not started.
 
 ## A. Backend and database
 
@@ -35,8 +35,8 @@ Tick an item only after it has been verified. Record the evidence (test entry, c
 - [ ] Every response is JSON with a consistent structure
 
 ### Cloud database connection and persistence
-- [ ] Supabase `tasks` table matches the data model
-- [ ] Only Express connects to Supabase
+- [x] Supabase `tasks` table matches the data model (TEST_RESULTS, Phase 2)
+- [x] Only Express connects to Supabase (`backend/src/config/supabase.js`)
 - [ ] `dueDate` mapping between API and database verified
 - [ ] Records persist after a server restart
 
@@ -84,7 +84,7 @@ Tick an item only after it has been verified. Record the evidence (test entry, c
 - [x] `.gitignore` excludes `node_modules`, `venv`, `.env` files and build artifacts
 - [ ] At least five meaningful commits (target: seven or more)
 - [x] Commit: initialization
-- [ ] Commit: database
+- [x] Commit: database
 - [ ] Commit: backend
 - [ ] Commit: frontend
 - [ ] Commit: integration

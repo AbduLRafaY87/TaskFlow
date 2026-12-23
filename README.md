@@ -2,7 +2,7 @@
 
 TaskFlow is a full-stack web application for students to create, organise and complete their tasks. It is a Web Technologies Lab final term project (Al Ghazali University, Fall 2026).
 
-> **Status:** Project setup is complete. The database, task API and task interface are not implemented yet.
+> **Status:** Project setup and the cloud database are complete. The task API and task interface are not implemented yet.
 
 ## Architecture
 
@@ -27,6 +27,7 @@ backend/
     controllers/   Request handling
     middleware/    404 and error handling
     routes/        URL definitions
+    scripts/       Database connection check
     app.js         Express setup
     server.js      Starts the server
 frontend/
@@ -49,6 +50,8 @@ npm install
 Copy-Item .env.example .env
 npm run dev
 ```
+
+Follow [database/README.md](database/README.md) to create the table and fill in the Supabase values, then run `npm run db:check`.
 
 Check it at <http://localhost:5000/api/health>.
 
@@ -83,6 +86,7 @@ Never commit `.env` files. Only the `.env.example` templates are tracked.
 | --- | --- | --- |
 | `backend` | `npm run dev` | Start the API and restart it on changes |
 | `backend` | `npm start` | Start the API |
+| `backend` | `npm run db:check` | Test the Supabase connection |
 | `frontend` | `npm run dev` | Start the development server |
 | `frontend` | `npm run build` | Create the production build |
 | `frontend` | `npm run preview` | Serve the production build locally |
