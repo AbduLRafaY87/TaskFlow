@@ -31,7 +31,10 @@ TaskFlow uses one PostgreSQL table, `public.tasks`, defined in `database/schema.
 | Edit a task | `TaskForm`, `Modal` | `PUT /api/tasks/:id` |
 | Switch Pending/Done in one click | `TaskCard` | `PATCH /api/tasks/:id` |
 | Delete after confirmation | `ConfirmDialog`, `Modal` | `DELETE /api/tasks/:id` |
-| Total, pending and completed counts | `StatsCards` | None; calculated from the loaded tasks |
+| Message about the current workload | `Overview` | None; calculated from the loaded tasks |
+| Total, pending and completed counts, and completion percentage | `StatsCards` | None; calculated from the loaded tasks |
+| Deadline timeline for the next two weeks | `Timeline` | None; uses the due dates of pending tasks |
+| Pending and Done columns | `TaskList`, `TaskCard` | None |
 | Search by title, filter by status and priority | `FilterBar` | None; filters the loaded tasks |
 | Success and failure messages | `Toast` | None |
 
@@ -77,3 +80,12 @@ TaskFlow uses one PostgreSQL table, `public.tasks`, defined in `database/schema.
 - **Two requests on load in development:** React's `StrictMode` deliberately runs effects twice during development. The production build sends one request.
 
 **Problem found:** two clicks in the same instant created a task twice, because a disabled button only appears after React renders again. A `useRef` value now blocks the second click immediately in the form, delete dialog and status toggle.
+
+### Visual redesign
+- **Colour has meaning:** pink is always High priority, amber Medium and aqua Low. Each colour also has a text label, so nobody has to rely on colour alone.
+- **Timeline:** each bar starts today and ends on the task's due date, so a short bar means little time is left. Overdue tasks show a warning instead of a bar. It is built with CSS, without a chart library.
+- **Headline:** it states the number of pending tasks and the next deadline, and changes when tasks are overdue or finished.
+- **Typeface:** Lexend was designed to make reading easier. It is installed with the project (`@fontsource-variable/lexend`), so no request is sent to a font website.
+- **Inspiration:** a stock dashboard illustration supplied by the student suggested the coloured timeline bars, status columns and progress ring. No artwork was copied, and features that TaskFlow does not have were left out.
+
+**Problem found:** when a task changed status, its card moved to the other column and keyboard users lost their place. An effect now returns the focus to the same card after React redraws the list.

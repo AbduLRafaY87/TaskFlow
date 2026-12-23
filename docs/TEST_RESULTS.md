@@ -178,3 +178,20 @@ Run by Claude Code in a browser at `http://localhost:5173`, connected to the Exp
 **How failures were tested:** the load error used a copy of the frontend pointed at an address with no server. The loading and empty states, and the failed save, toggle and delete, used simulated responses in the browser. The real database was not changed by them.
 
 **Problem during testing:** the first run created a duplicate temporary task. The cause was fixed, both temporary tasks were deleted, and the full run was repeated with 32 of 32 checks passing. The five sample tasks remain.
+
+## Frontend redesign (2026-12-23)
+
+Run by Claude Code in a browser against the Express API and the real Supabase database.
+
+| Test | Result |
+| --- | --- |
+| Phase 5 feature checks repeated on the new design, plus new checks for the headline, timeline and columns: 27 checks | 26 passed at first |
+| Keyboard focus follows a card to the other column | Failed at first; passed after the fix (simulated API response) |
+| Headline changes for pending, overdue and due-today tasks | Pass |
+| Timeline shows days left and overdue tasks, and opens the edit form | Pass |
+| Loading, load error and empty list in the new design | Pass |
+| 360, 768 and 1280 px wide; no horizontal overflow at 360 px with very long text | Pass |
+| Priority colours checked for colour-blind users | Pass; amber and aqua have low contrast on white, so they always have a text label |
+| `npm run lint` and `npm run build` | Exit code 0 |
+
+After the focus fix, the focus check, lint and build were repeated, but not all 27 checks. The temporary task was deleted.

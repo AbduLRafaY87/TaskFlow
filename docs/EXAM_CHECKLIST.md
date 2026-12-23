@@ -67,7 +67,7 @@ Tick an item only after it has been verified. Record the evidence (test entry, c
 ### Optional, after all mandatory items
 - [x] Summary cards
 - [x] Priority filter
-- [ ] Completion percentage
+- [x] Completion percentage
 
 ## C. Deployment
 - [ ] Backend deployed on Render. URL: _pending_

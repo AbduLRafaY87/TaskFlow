@@ -2,7 +2,7 @@ import { Search } from 'lucide-react'
 import { PRIORITIES, STATUSES } from '../utils/taskOptions.js'
 
 const controlStyle =
-  'h-10 w-full rounded-lg border border-slate-300 bg-white px-3 text-base sm:text-sm focus:border-indigo-600 focus:outline-2 focus:outline-indigo-200'
+  'h-11 w-full rounded-full border border-line bg-white px-4 text-base sm:text-sm focus:border-brand focus:outline-2 focus:outline-brand/30'
 
 function FilterBar({ filters, onChange }) {
   function handleChange(event) {
@@ -10,10 +10,13 @@ function FilterBar({ filters, onChange }) {
   }
 
   return (
-    <div className="grid grid-cols-2 gap-3 sm:grid-cols-[1fr_10rem_10rem]" role="search">
+    <div
+      className="grid w-full grid-cols-2 gap-3 sm:grid-cols-[1fr_10rem_10rem] lg:w-[38rem]"
+      role="search"
+    >
       <div className="relative col-span-2 sm:col-span-1">
         <Search
-          className="pointer-events-none absolute top-3 left-3 size-4 text-slate-500"
+          className="pointer-events-none absolute top-3.5 left-4 size-4 text-muted"
           aria-hidden="true"
         />
         <input
@@ -23,7 +26,7 @@ function FilterBar({ filters, onChange }) {
           onChange={handleChange}
           placeholder="Search by title"
           aria-label="Search tasks by title"
-          className={`${controlStyle} pl-9 placeholder:text-slate-500`}
+          className={`${controlStyle} pl-10 placeholder:text-muted`}
         />
       </div>
 

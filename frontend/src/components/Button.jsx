@@ -1,14 +1,15 @@
 const variants = {
-  primary: 'bg-indigo-600 text-white hover:bg-indigo-700',
-  secondary: 'border border-slate-300 bg-white text-slate-700 hover:bg-slate-50',
-  danger: 'bg-red-600 text-white hover:bg-red-700',
+  primary: 'bg-brand text-white hover:bg-brand-dark focus-visible:outline-brand',
+  accent: 'bg-medium text-ink hover:bg-[#ffb829] focus-visible:outline-white',
+  secondary: 'bg-page text-ink hover:bg-line focus-visible:outline-brand',
+  danger: 'bg-danger text-white hover:bg-[#9c1523] focus-visible:outline-danger',
 }
 
 function Button({ variant = 'primary', type = 'button', className = '', ...props }) {
   return (
     <button
       type={type}
-      className={`inline-flex h-10 items-center justify-center gap-2 rounded-lg px-4 text-sm font-medium focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600 disabled:cursor-not-allowed disabled:opacity-60 ${variants[variant]} ${className}`}
+      className={`inline-flex h-11 items-center justify-center gap-2 rounded-full px-5 text-sm font-semibold focus-visible:outline-2 focus-visible:outline-offset-2 disabled:cursor-not-allowed disabled:opacity-60 ${variants[variant]} ${className}`}
       {...props}
     />
   )

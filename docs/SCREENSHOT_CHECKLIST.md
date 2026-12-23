@@ -47,7 +47,7 @@ Screenshots 03, 10 to 13, 15 and 17 cover health, list, create, get, update, del
 
 ## Phase 5: capture now in the browser
 Run the backend and frontend, then open `http://localhost:5173`.
-- [ ] `23-dashboard.png`: full page with summary cards, filters and tasks
+- [ ] `23-dashboard.png`: full page with the headline, progress ring, timeline and task columns
 - [ ] `24-add-task.png`: Add Task form filled in
 - [ ] `25-form-validation.png`: messages after submitting an empty form
 - [ ] `26-edit-task.png`: Edit Task form pre-filled

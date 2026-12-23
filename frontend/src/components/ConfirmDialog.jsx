@@ -24,12 +24,12 @@ function ConfirmDialog({ task, onConfirm, onClose }) {
 
   return (
     <Modal title="Delete Task" isBusy={isDeleting} onClose={onClose}>
-      <p className="text-sm wrap-anywhere text-slate-600">
-        Delete <strong className="font-semibold text-slate-900">{task.title}</strong>? This cannot be
+      <p className="leading-relaxed wrap-anywhere text-muted">
+        Delete <strong className="font-semibold text-ink">{task.title}</strong>? This cannot be
         undone.
       </p>
       {error && (
-        <p role="alert" className="mt-4 rounded-lg bg-red-50 px-3 py-2 text-sm text-red-700">
+        <p role="alert" className="mt-4 rounded-xl bg-danger/10 px-4 py-3 text-sm text-danger">
           {error}
         </p>
       )}

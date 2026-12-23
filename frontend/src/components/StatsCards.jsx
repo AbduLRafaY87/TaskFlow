@@ -1,32 +1,53 @@
-import { CircleCheck, Clock, Layers } from 'lucide-react'
+const RADIUS = 52
+const CIRCUMFERENCE = 2 * Math.PI * RADIUS
 
 // Receives every task, not the filtered list, so the counts are always complete.
 function StatsCards({ tasks, isReady }) {
-  const pending = tasks.filter((task) => task.status === 'Pending').length
+  const total = tasks.length
+  const completed = tasks.filter((task) => task.status === 'Done').length
+  const percent = total === 0 ? 0 : Math.round((completed / total) * 100)
 
-  const cards = [
-    { label: 'Total Tasks', value: tasks.length, icon: Layers, color: 'bg-indigo-50 text-indigo-600' },
-    { label: 'Pending Tasks', value: pending, icon: Clock, color: 'bg-amber-50 text-amber-700' },
-    { label: 'Completed Tasks', value: tasks.length - pending, icon: CircleCheck, color: 'bg-emerald-50 text-emerald-700' },
+  const counts = [
+    { label: 'Total tasks', value: total },
+    { label: 'Pending tasks', value: total - completed },
+    { label: 'Completed tasks', value: completed },
   ]
 
   return (
-    <dl className="grid grid-cols-3 gap-3 sm:gap-4">
-      {cards.map(({ label, value, icon: Icon, color }) => (
-        <div
-          key={label}
-          className="flex flex-col gap-3 rounded-lg border border-slate-200 bg-white p-3 sm:flex-row-reverse sm:items-center sm:justify-between sm:p-4"
-        >
-          <span className={`flex size-9 shrink-0 items-center justify-center rounded-lg ${color}`}>
-            <Icon className="size-5" aria-hidden="true" />
-          </span>
-          <div className="flex flex-col-reverse">
-            <dd className="text-2xl font-semibold tabular-nums">{isReady ? value : '–'}</dd>
-            <dt className="text-xs text-slate-600 sm:text-sm">{label}</dt>
+    <div className="flex items-center gap-5 sm:gap-10">
+      <div className="relative size-28 shrink-0 sm:size-44">
+        <svg viewBox="0 0 120 120" className="size-full -rotate-90" aria-hidden="true">
+          <circle cx="60" cy="60" r={RADIUS} fill="none" strokeWidth="14" className="stroke-white/20" />
+          {percent > 0 && (
+            <circle
+              cx="60"
+              cy="60"
+              r={RADIUS}
+              fill="none"
+              strokeWidth="14"
+              strokeLinecap="round"
+              strokeDasharray={`${(percent / 100) * CIRCUMFERENCE} ${CIRCUMFERENCE}`}
+              className="stroke-medium transition-[stroke-dasharray] duration-500 motion-reduce:transition-none"
+            />
+          )}
+        </svg>
+        <p className="absolute inset-0 flex flex-col items-center justify-center">
+          <span className="text-2xl font-bold sm:text-4xl">{isReady ? `${percent}%` : '–'}</span>
+          <span className="text-xs text-white/90 sm:text-sm">finished</span>
+        </p>
+      </div>
+
+      <dl className="space-y-3">
+        {counts.map(({ label, value }) => (
+          <div key={label} className="flex items-baseline gap-2 sm:gap-3">
+            <dd className="order-first min-w-6 sm:min-w-8 text-2xl font-bold tabular-nums sm:text-3xl">
+              {isReady ? value : '–'}
+            </dd>
+            <dt className="text-sm text-white/90">{label}</dt>
           </div>
-        </div>
-      ))}
-    </dl>
+        ))}
+      </dl>
+    </div>
   )
 }
 

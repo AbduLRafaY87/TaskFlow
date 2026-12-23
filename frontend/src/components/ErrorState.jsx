@@ -1,16 +1,16 @@
-import { CircleAlert, RotateCcw } from 'lucide-react'
+import { CloudOff, RotateCcw } from 'lucide-react'
 import Button from './Button.jsx'
 
 function ErrorState({ message, onRetry }) {
   return (
     <div
       role="alert"
-      className="flex flex-col items-center rounded-lg border border-slate-200 bg-white px-4 py-12 text-center"
+      className="flex flex-col items-center rounded-[2rem] bg-white px-5 py-14 text-center"
     >
-      <CircleAlert className="size-8 text-red-600" aria-hidden="true" />
-      <h2 className="mt-3 font-medium">Your tasks could not be loaded</h2>
-      <p className="mt-1 text-sm text-slate-600">{message}</p>
-      <Button onClick={onRetry} className="mt-5">
+      <CloudOff className="size-10 text-danger" aria-hidden="true" />
+      <h2 className="mt-4 text-xl font-bold">Your tasks could not be loaded</h2>
+      <p className="mt-2 text-sm text-muted">{message}</p>
+      <Button onClick={onRetry} className="mt-6">
         <RotateCcw className="size-4" aria-hidden="true" />
         Retry
       </Button>

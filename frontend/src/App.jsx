@@ -1,4 +1,3 @@
-import { Plus } from 'lucide-react'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import Button from './components/Button.jsx'
 import ConfirmDialog from './components/ConfirmDialog.jsx'
@@ -7,9 +6,10 @@ import ErrorState from './components/ErrorState.jsx'
 import FilterBar from './components/FilterBar.jsx'
 import Header from './components/Header.jsx'
 import LoadingState from './components/LoadingState.jsx'
-import StatsCards from './components/StatsCards.jsx'
+import Overview from './components/Overview.jsx'
 import TaskForm from './components/TaskForm.jsx'
 import TaskList from './components/TaskList.jsx'
+import Timeline from './components/Timeline.jsx'
 import Toast from './components/Toast.jsx'
 import { createTask, deleteTask, getTasks, updateTask, updateTaskStatus } from './services/taskApi.js'
 
@@ -25,6 +25,7 @@ function App() {
   const [taskToDelete, setTaskToDelete] = useState(null)
   const [busyTaskIds, setBusyTaskIds] = useState([])
   const togglingIds = useRef(new Set()) // Blocks a second click immediately
+  const movedTaskId = useRef(null)
   const [toast, setToast] = useState(null)
 
   // Runs when the page first opens, and again when Retry changes loadAttempt.
@@ -49,6 +50,15 @@ function App() {
       ignore = true
     }
   }, [loadAttempt])
+
+  // A toggled card moves to the other column, which would lose the keyboard position.
+  // This runs after the list is redrawn and puts the focus back on the same card.
+  useEffect(() => {
+    if (movedTaskId.current && document.activeElement === document.body) {
+      document.getElementById(`toggle-${movedTaskId.current}`)?.focus({ preventScroll: true })
+    }
+    movedTaskId.current = null
+  }, [tasks])
 
   function handleRetry() {
     setLoadState('loading')
@@ -90,6 +100,7 @@ function App() {
     try {
       const updatedTask = await updateTaskStatus(task.id, task.status === 'Done' ? 'Pending' : 'Done')
       replaceTask(updatedTask)
+      movedTaskId.current = task.id
       setToast({ type: 'success', message: `Task marked as ${updatedTask.status.toLowerCase()}` })
     } catch (error) {
       setToast({ type: 'error', message: `Status not changed. ${error.message}` })
@@ -108,6 +119,10 @@ function App() {
       (filters.priority === 'All' || task.priority === filters.priority),
   )
 
+  function openEditForm(task) {
+    setForm({ task })
+  }
+
   function renderTasks() {
     if (loadState === 'loading') return <LoadingState />
     if (loadState === 'error') return <ErrorState message={loadError} onRetry={handleRetry} />
@@ -122,52 +137,46 @@ function App() {
 
     return (
       <>
-        <FilterBar filters={filters} onChange={setFilters} />
-        <p className="text-sm text-slate-600" aria-live="polite">
-          Showing {visibleTasks.length} of {tasks.length} tasks
-        </p>
-        {visibleTasks.length > 0 ? (
-          <TaskList
-            tasks={visibleTasks}
-            busyTaskIds={busyTaskIds}
-            onToggle={handleToggle}
-            onEdit={(task) => setForm({ task })}
-            onDelete={setTaskToDelete}
-          />
-        ) : (
-          <EmptyState title="No matching tasks" message="No task matches your search and filters.">
-            <Button variant="secondary" onClick={() => setFilters(NO_FILTERS)}>
-              Clear filters
-            </Button>
-          </EmptyState>
-        )}
+        <Timeline tasks={tasks} onEdit={openEditForm} />
+
+        <section className="space-y-6 pt-4" aria-labelledby="tasks-title">
+          <div className="flex flex-wrap items-end justify-between gap-5">
+            <div>
+              <h2 id="tasks-title" className="text-3xl font-bold tracking-tight">
+                My Tasks
+              </h2>
+              <p className="mt-1 text-sm text-muted" aria-live="polite">
+                Showing {visibleTasks.length} of {tasks.length} tasks
+              </p>
+            </div>
+            <FilterBar filters={filters} onChange={setFilters} />
+          </div>
+
+          {visibleTasks.length > 0 ? (
+            <TaskList
+              tasks={visibleTasks}
+              statusFilter={filters.status}
+              busyTaskIds={busyTaskIds}
+              onToggle={handleToggle}
+              onEdit={openEditForm}
+              onDelete={setTaskToDelete}
+            />
+          ) : (
+            <EmptyState title="No matching tasks" message="No task matches your search and filters.">
+              <Button onClick={() => setFilters(NO_FILTERS)}>Clear filters</Button>
+            </EmptyState>
+          )}
+        </section>
       </>
     )
   }
 
   return (
-    <div className="min-h-screen bg-slate-50 text-slate-900">
+    <div className="min-h-screen bg-page text-ink">
       <Header />
 
-      <main className="mx-auto max-w-5xl space-y-5 px-4 pt-6 pb-24 sm:px-6 sm:pt-8">
-        <div className="flex flex-wrap items-center justify-between gap-4">
-          <div>
-            <h1 className="text-2xl font-semibold tracking-tight">My Tasks</h1>
-            <p className="mt-1 text-sm text-slate-600">
-              Plan your coursework and keep track of every deadline.
-            </p>
-          </div>
-          <Button
-            onClick={() => setForm({ task: null })}
-            disabled={loadState !== 'ready'}
-            className="w-full sm:w-auto"
-          >
-            <Plus className="size-4" aria-hidden="true" />
-            Add Task
-          </Button>
-        </div>
-
-        <StatsCards tasks={tasks} isReady={loadState === 'ready'} />
+      <main className="mx-auto max-w-6xl space-y-6 px-4 pb-28 sm:px-6">
+        <Overview tasks={tasks} loadState={loadState} onAdd={() => setForm({ task: null })} />
         {renderTasks()}
       </main>
 

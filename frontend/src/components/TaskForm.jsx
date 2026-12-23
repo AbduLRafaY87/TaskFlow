@@ -74,10 +74,10 @@ function TaskForm({ task, onSave, onClose }) {
       'aria-required': true,
       'aria-invalid': Boolean(errors[name]),
       'aria-describedby': errors[name] ? `${name}-error` : undefined,
-      className: `mt-1 block w-full rounded-lg border bg-white px-3 py-2 text-base sm:text-sm focus:outline-2 ${
+      className: `mt-1.5 block w-full rounded-xl border bg-white px-3 py-2.5 text-base sm:text-sm focus:outline-2 ${
         errors[name]
-          ? 'border-red-500 focus:outline-red-200'
-          : 'border-slate-300 focus:border-indigo-600 focus:outline-indigo-200'
+          ? 'border-danger focus:outline-danger/30'
+          : 'border-[#8f97bd] focus:border-brand focus:outline-brand/30'
       }`,
     }
   }
@@ -85,12 +85,12 @@ function TaskForm({ task, onSave, onClose }) {
   function renderField(name, label, input) {
     return (
       <div>
-        <label htmlFor={name} className="text-sm font-medium text-slate-700">
+        <label htmlFor={name} className="text-sm font-medium">
           {label}
         </label>
         {input}
         {errors[name] && (
-          <p id={`${name}-error`} className="mt-1 text-sm text-red-700">
+          <p id={`${name}-error`} className="mt-1.5 text-sm text-danger">
             {errors[name]}
           </p>
         )}
@@ -102,7 +102,7 @@ function TaskForm({ task, onSave, onClose }) {
     <Modal title={task ? 'Edit Task' : 'Add Task'} isBusy={isSaving} onClose={onClose}>
       <form ref={formRef} onSubmit={handleSubmit} noValidate className="space-y-4">
         {formError && (
-          <p role="alert" className="rounded-lg bg-red-50 px-3 py-2 text-sm text-red-700">
+          <p role="alert" className="rounded-xl bg-danger/10 px-4 py-3 text-sm text-danger">
             {formError}
           </p>
         )}

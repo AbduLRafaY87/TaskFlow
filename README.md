@@ -22,7 +22,8 @@ The frontend and backend are separate applications. The browser only talks to th
 
 - Add, edit and delete tasks, with confirmation before deletion
 - Mark a task as done or pending with one click
-- See total, pending and completed counts
+- See total, pending and completed counts, and the percentage finished
+- See upcoming deadlines on a two-week timeline
 - Search by title and filter by status and priority
 - Clear validation, loading, error and empty states
 - Responsive layout for mobile and desktop
